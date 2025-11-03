@@ -1,0 +1,55 @@
+{
+  "world": [
+    {
+      "name": "新しい世界",
+      "items": [
+        {
+          "title": "新しい世界新しい世界",
+          "desc": "新しい世界"
+        },
+        {
+          "title": "舞台となる国",
+          "desc": "豊かな水源と緑あふれる森が広がる地域。\n自然との調和を重んじ、木造建築や木を使った装飾が特徴。芸術が発展しており、特に絵画や詩が人気。農業が盛んで、茶葉や薬草が有名。特産の木を用いて作られた精緻な工芸品も貴重な輸出品。\n水辺は青竜の力が強いとされ、河川や湖の近くに多くの村が点在している。水源である大きな湖のある場所は聖域とされ、限られた者しか立ち入ることができない。\n青竜と水に感謝するための祭りが季節ごとに行われ、川や湖で浄化の儀式や舞が行われる。"
+        }
+      ]
+    }
+  ],
+  "members": [
+    {
+      "id": "test1-26410",
+      "img": "images/characters/test1-26410/test1-26410-main.webp",
+      "name": "test1",
+      "nameEn": "test1",
+      "sex": "t",
+      "age": "tt",
+      "birth": "ttt",
+      "height": "tttt",
+      "first": "ttttt",
+      "second": "tttttt",
+      "gallery": [
+        "images/characters/test1-26410/test1-26410-sub-001.webp",
+        "images/characters/test1-26410/test1-26410-sub-002.webp"
+      ],
+      "items": [
+        {
+          "title": "test項目",
+          "desc": "説明1"
+        }
+      ]
+    },
+    {
+      "id": "test2-35888",
+      "img": "",
+      "name": "test2",
+      "nameEn": "test2",
+      "sex": "",
+      "age": "",
+      "birth": "",
+      "height": "",
+      "first": "",
+      "second": "",
+      "gallery": [],
+      "items": []
+    }
+  ]
+}

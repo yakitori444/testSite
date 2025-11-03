@@ -1,0 +1,338 @@
+/* 以下変数は、デザイン変更でユーザーが弄れるようにする */
+:root{
+  /* 基本 */
+  --bg: #fbf3f7;
+  --header-bg: #793a5e;
+  --header-tx: #FFFFFF;
+
+  /* 世界名バー */
+  --w-bg: #e07db5;
+  --w-tx: #FFFFFF;
+  --w-border-w: 8px;
+  --w-border-s: solid;
+  --w-border-c: #fdbde2;
+
+  /* ボタン */
+  --btn-bg: #793a5e;
+  --btn-tx: #FFFFFF;
+  --btn-border-w: 1px;
+  --btn-border-s: solid;
+  --btn-border-c: #793a5e;
+  --btn-radius: 0 5px 5px 5px;
+  --btn-shadow: 0px 0px 4px 3px #793a5e;
+
+  /* ボタン（ホバー時） */
+  --btnh-bg: #FFFFFF;
+  --btnh-tx: #793a5e;
+  --btnh-border-w: 1px;
+  --btnh-border-s: solid;
+  --btnh-border-c: #793a5e;
+
+  /* タブ */
+  --tab-bg: #FFFFFF;
+  --tab-tx: #793a5e;
+
+  /* 世界設定パネル */
+  --w-panelt-bg: #f8e0f7;
+  --w-panelt-tx: #661d66;
+  --w-panelt-radius: 0;
+
+  --w-paneld-bg: #fdf5fd;
+  --w-paneld-tx: #661d66;
+
+  --w-panel-border-w: 0px;
+  --w-panel-border-s: groove;
+  --w-panel-border-c: #661d66;
+  --w-panel-radius: 0 5px 5px 5px;
+  --w-panel-shadow: 0px 0px 4px 3px #661d66;
+
+  /* キャラアイコン */
+  --c-icon-bg: #FFFFFF;
+  --c-icon-tx: #793a5e;
+  --c-icon-border-w: 0px;
+  --c-icon-border-s: solid;
+  --c-icon-border-c: #793a5e;
+  --c-icon-radius: 5px;
+  --c-icon-shadow: 0px 0px 4px 3px #f1acd4;
+
+  /* モーダルウィンドウ */
+  --modal-bg: #fbf3f7;
+  --modal-tx: #793a5e;
+  --modal-border-w: 0px;
+  --modal-border-s: solid;
+  --modal-border-c: #793a5e;
+  --modal-radius: 20px;
+
+  --modal-close-bg: #793a5e;
+  --modal-close-tx: #FFFFFF;
+  --modal-close-border-w: 0px;
+  --modal-close-border-s: solid;
+  --modal-close-border-c: #793a5e;
+  --modal-close-radius: 9999px;
+
+  /* パーソナルデータ */
+  --profile-bg: #FFFFFF;
+  --profile-tx: #793a5e;
+  --profile-border-w: 3px;
+  --profile-border-s: dashed;
+  --profile-border-c: #f1b4d7;
+  --profile-radius: 20px;
+  --profile-shadow: 0px 0px 0px 0px #793a5e;
+
+  /* キャラ項目パネル */
+  --c-panelt-bg: #f8e0f7;
+  --c-panelt-tx: #793a5e;
+  --c-panelt-border-w: 0px;
+  --c-panelt-border-s: solid;
+  --c-panelt-border-c: #793a5e;
+  --c-panelt-radius: 0;
+
+  --c-paneld-bg: #FFFFFF;
+  --c-paneld-tx: #793a5e;
+  --c-paneld-border-w: 1px;
+  --c-paneld-border-s: solid;
+  --c-paneld-border-c: #793a5e;
+  --c-paneld-radius: 5px;
+  
+  --c-panel-shadow: 0px 0px 4px 3px #793a5e;
+
+  /* ギャラリー */
+  --g-bg: #ffffff00;
+  --g-border-w: 0px;
+  --g-border-s: solid;
+  --g-border-c: #793a5e;
+  --g-radius: 0px;
+  --g-shadow: 0 1px 2px rgba(0,0,0,.08);
+
+  --g-btn-bg: #793a5e00;
+  --g-btn-tx: #793a5e;
+  --g-btn-border-w: 1px;
+  --g-btn-border-s: solid;
+  --g-btn-border-c: #793a5e;
+  --g-btn-radius: 9999px;
+  --g-btn-shadow: 0 1px 2px rgba(0,0,0,.08);
+
+  --g-dot: #717780;
+  --g-dot-active: #fc9eec;
+
+}
+
+/* ########################################################################## */
+/* 　基本　 */
+/* ########################################################################## */
+body{
+  background:var(--bg);
+}
+header{
+  background: var(--header-bg);
+  color: var(--header-tx);
+}
+
+/* ########################################################################## */
+/* 　ボタン　 */
+/* ########################################################################## */
+.btn{
+  background: var(--btn-bg);
+  color:var(--btn-tx);
+  border-width: var(--btn-border-w);
+  border-style: var(--btn-border-s);
+  border-color: var(--btn-border-c);
+  border-radius: var(--btn-radius);
+  box-shadow: var(--btn-shadow);
+}
+.btn:hover {
+  background: var(--btnh-bg);
+  color: var(--btnh-tx);
+  border-width: var(--btnh-border-w);
+  border-style: var(--btnh-border-s);
+  border-color: var(--btnh-border-c);
+}
+
+/* ########################################################################## */
+/* 　世界名　 */
+/* ########################################################################## */
+.bar{
+  background: var(--w-bg);
+  color:var(--w-tx);
+  border-width: var(--w-border-w);
+  border-style: var(--w-border-s);
+  border-color: var(--w-border-c);
+}
+.bar::before {
+  background-color: var(--w-bg);
+}
+
+/* ########################################################################## */
+/* タブ */
+/* ########################################################################## */
+.tabs__list {
+  border-bottom: 2px solid var(--w-bg);
+}
+[role="tab"]{
+  border: 2px solid color-mix(in lab, var(--tab-tx) 50%, #000000 50%);
+  border-bottom: none;
+  color: color-mix(in lab, var(--tab-tx) 80%, #FFFFFF 20%);
+}
+[role="tab"][aria-selected="true"]{
+  background: var(--tab-bg);
+  color:var(--tab-tx);
+  border: 2px solid var(--w-bg);
+}
+
+/* ########################################################################## */
+/* 　世界タブ　 */
+/* ########################################################################## */
+.world-card{
+  background: var(--w-paneld-bg);
+  border-width: var(--w-panel-border-w);
+  border-style: var(--w-panel-border-s);
+  border-color: var(--w-panel-border-c);
+  border-radius: var(--w-panel-radius);
+  box-shadow: var(--w-panel-shadow);
+}
+.world-card .box-title {
+  border-width: var(--w-panel-border-w);
+  border-style: var(--w-panel-border-s);
+  border-color: var(--w-panel-border-c);
+  background-image: 
+    repeating-linear-gradient(-45deg,var(--w-panelt-bg) 0, var(--w-panelt-bg) 3px,
+    color-mix(in lab, var(--w-panelt-bg) 80%, #ffffff 20%) 3px,
+    color-mix(in lab, var(--w-panelt-bg) 80%, #ffffff 20%) 6px);
+  color: var(--w-panelt-tx);
+}
+.world-card p{
+  color: var(--w-paneld-tx)
+}
+
+/* ########################################################################## */
+/* 　キャラタブ　 */
+/* ########################################################################## */
+.chara-box{
+  background: var(--c-icon-bg);
+  border-width:var(--c-icon-border-w);
+  border-style:var(--c-icon-border-s);
+  border-color:var(--c-icon-border-c);
+  border-radius: var(--c-icon-radius);
+  box-shadow: var(--c-icon-shadow);
+}
+.chara-name{
+  color: var(--c-icon-tx)
+}
+
+/* ########################################################################## */
+/* 　モーダルウィンドウ　 */
+/* ########################################################################## */
+.modal__dialog{
+  background: var(--modal-bg);
+  color: var(--modal-tx);
+  border-width :var(--modal-border-w);
+  border-style :var(--modal-border-s);
+  border-color :var(--modal-border-c);
+  border-radius: var(--modal-radius);
+}
+.modal__close{
+  background: var(--modal-close-bg);
+  color:var(--modal-close-tx);
+  border-width: var(--modal-close-border-w);
+  border-style: var(--modal-close-border-s);
+  border-color: var(--modal-close-border-c);
+  border-radius: var(--modal-close-radius);
+}
+
+/* ########################################################################## */
+/* 　プロフィール　 */
+/* ########################################################################## */
+.profile{ color:var(--modal-tx) }
+.profile__name-en{
+  color: color-mix(in lab, var(--modal-tx) 70%, #FFFFFF 30%);
+}
+.profile__label{
+  color: color-mix(in lab, var(--modal-tx) 70%, #FFFFFF 30%);
+}
+.profile__dl{
+  background: var(--profile-bg);
+  border-width: var(--profile-border-w);
+  border-style: var(--profile-border-s);
+  border-color: var(--profile-border-c);
+  border-radius: var(--profile-radius);
+  box-shadow: var(--profile-shadow)
+}
+.profile__dl dt{
+  color: color-mix(in lab, var(--profile-tx) 70%, #FFFFFF 30%);
+}
+.profile__dl dd{
+  color: var(--profile-tx);
+}
+.profile__divider{
+  border:0; border-top:2px solid var(--modal-tx);
+}
+
+/* ########################################################################## */
+/* 　キャラ項目カード　 */
+/* ########################################################################## */
+.section-card__title{
+  background: var(--c-panelt-bg);
+  background-image: 
+    repeating-linear-gradient(-45deg,var(--c-panelt-bg) 0, var(--c-panelt-bg) 3px,
+    color-mix(in lab, var(--c-panelt-bg) 80%, #ffffff 20%) 3px,
+    color-mix(in lab, var(--c-panelt-bg) 80%, #ffffff 20%) 6px);
+  color:var(--c-panelt-tx);
+  border-width: var(--c-panelt-border-w);
+  border-style: var(--c-panelt-border-s);
+  border-color: var(--c-panelt-border-c);
+  border-radius: var(--c-panelt-radius);
+}
+.section-card__body{
+  background: var(--c-paneld-bg);
+  color: var(--c-paneld-tx);
+  border-width: var(--c-paneld-border-w);
+  border-style: var(--c-paneld-border-s);
+  border-color: var(--c-paneld-border-c);
+  border-radius: var(--c-paneld-radius);
+  box-shadow: var(--c-panel-shadow);
+}
+
+/* ########################################################################## */
+/* 　ギャラリー　 */
+/* ########################################################################## */
+#photo{
+  background: var(--g-bg);
+  border-width: var(--g-border-w);
+  border-style: var(--g-border-s);
+  border-color: var(--g-border-c);
+  border-radius: var(--g-radius);
+  box-shadow: var(--g-shadow);
+}
+.arrow-btn{
+  background: var(--g-btn-bg);
+  color: var(--g-btn-tx);
+  border-width: var(--g-btn-border-w);
+  border-style: var(--g-btn-border-s);
+  border-color: var(--g-btn-border-c);
+  border-radius: var(--g-btn-radius);
+  box-shadow: var(--g-btn-shadow);
+}
+.dot{
+  background: var(--g-dot);
+}
+.dot.is-active{
+  background: var(--g-dot-active);
+}
+/* === overrides injected === */
+:root{
+  --bg: #f4f5fb;
+  --btn-bg: rgba(66, 63, 105, 1);
+  --btn-border-w: 0px 0px 0px 0px;
+  --btn-shadow: 0px 0px 4px 3px rgba(58, 74, 120, 1);
+  --header-bg: rgba(58, 60, 120, 1);
+  --w-bg: rgba(104, 108, 161, 1);
+  --w-border-c: rgba(42, 44, 75, 1);
+  --w-border-s: double;
+  --w-border-w: 8px 8px 8px 8px;
+  --w-panel-border-c: rgba(29, 32, 103, 1);
+  --w-panel-shadow: 0px 0px 4px 3px rgba(29, 32, 103, 1);
+  --w-paneld-bg: rgba(246, 247, 253, 1);
+  --w-paneld-tx: #020322;
+  --w-panelt-bg: rgba(169, 177, 208, 1);
+  --w-panelt-tx: #11083f;
+}

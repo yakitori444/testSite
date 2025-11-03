@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja"> 
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="app-data" content="../data/22034448-c801.json">  <!-- 読み込むJSONのパス -->
+  <link id="color" rel="stylesheet" href="css/22034448-c801.css">
+  <link id="layout" rel="stylesheet" href="css/layout-simple.css">
+  <title>世界の名前</title>
+  <script type="module" src="world.js" defer></script>
+</head>
+
+<body>
+  <header role="banner">
+      <h1>鳥の巣WebBilder</h1>
+  </header>
+
+  <div class="bar">
+    <h2 class="worldname">世界の名前</h2>
+  </div>
+
+  <section class="tabs" data-tabs id="world-characters">
+    <!-- タブ見出し -->
+    <div class="tabs__list" role="tablist" aria-label="世界とキャラ切替">
+      <button role="tab" id="tab-world" aria-controls="panel-world" aria-selected="true">
+        世界設定
+      </button>
+      <button role="tab" id="tab-chars" aria-controls="panel-chars" aria-selected="false">
+        キャラクター
+      </button>
+    </div>
+
+    <!-- パネル：世界設定 -->
+    <div id="panel-world" role="tabpanel" aria-labelledby="tab-world">
+      <!-- worldのitemsの数だけ、world-cardを追加する -->
+    </div>
+
+    <!-- パネル：キャラクター -->
+    <div id="panel-chars" role="tabpanel" aria-labelledby="tab-chars">
+      <section class="char-section" id="charRoot">
+        <div id="char-grid">
+          <!-- membersを挿入 -->
+        </div>
+      </section>
+    </div>  
+
+    <!-- モーダル（ポップアップ） -->
+    <div class="modal" id="charModal" hidden>
+      <div class="modal__overlay" data-close></div>
+      <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="charTitle">
+        <button class="modal__close" type="button" aria-label="閉じる" data-close>×</button>
+        <div class="modal__content">
+          <article class="profile" id="charProfile">
+            <!-- 上段：画像＋基本情報 -->
+            <div class="profile__header">
+              <figure class="profile__portrait">
+                <img id="pImg" alt="" width="280" height="280">
+              </figure>
+
+              <div class="profile__meta">
+                <h3 class="profile__name-ja" id="pNameJp">名前</h3>
+                <div class="profile__name-en" id="pNameEn">Name</div>
+
+                <h4 class="profile__label">Personal Data</h4>
+                <dl class="profile__dl">
+                  <div><dt>性別：</dt><dd id="pSex"></dd></div>
+                  <div><dt>年齢：</dt><dd id="pAge"></dd></div>
+                  <div><dt>誕生日：</dt><dd id="pBd"></dd></div>
+                  <div><dt>身長：</dt><dd id="pHeight"></dd></div>
+                  <div><dt>一人称：</dt><dd id="pFirst"></dd></div>
+                  <div><dt>二人称：</dt><dd id="pSecond"></dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <hr class="profile__divider">
+
+            <!-- 下段：概要パネル（対象キャラのitemsの数だけ、section-cardを入れる） -->
+            <template id="sectionTemplate">
+              <section class="section-card">
+                <h4 class="section-card__title"><span class="cLine">item-title</span></h4>
+                <div class="section-card__body">
+                  <p>
+                    item-descを入れる<br>
+                    JSON内の改行記号（\n）で改行する。
+                  </p>
+                </div>
+              </section>
+            </template>
+            
+          </article>
+
+          <!-- ギャラリー -->
+          <main class="gallery" aria-label="画像ギャラリー" hidden>
+            <section class="stage" aria-live="polite">
+              <img id="photo" loading="lazy" alt="" />
+
+              <button class="arrow-btn prev" aria-label="前の画像 (←)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6"/>
+                </svg>
+              </button>
+
+              <button class="arrow-btn next" aria-label="次の画像 (→)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6"/>
+                </svg>
+              </button>
+            </section>
+
+            <div class="dots" id="dots" aria-hidden="true"></div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="button-box">
+    <a class="btn" id="indexBtn" href="../index.html">トップへ戻る</a>
+  </div>
+
+
+  <!-- ################################################################# -->
+  <!-- テンプレート -->
+  <!-- ################################################################# -->
+
+  <!-- 世界設定テンプレート -->
+  <template id="worldTemplate">
+    <div class="world-card">
+      <div class="box-title"><span class="wLine">item-titleを入れる</span></div>
+      <div class="box-desc">
+        <p>
+          item-descを入れる<br>
+          JSON内の改行記号（\n）で改行する。
+        </p>
+      </div>
+    </div>
+  </template>
+
+  <!-- キャラアイコンテンプレート -->
+  <template id="charaTemplate">
+    <div class="chara-box">
+      <img src="" alt="">
+      <span class="chara-name">キャラ名</span>
+    </div>
+  </template>
+
+</body>
+
+</html>

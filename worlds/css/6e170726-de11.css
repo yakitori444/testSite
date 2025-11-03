@@ -1,0 +1,299 @@
+/* 以下変数は、デザイン変更でユーザーが弄れるようにする */
+:root{
+  /* 基本 */
+  --bg: #889bbb;
+  --header-bg: #1c2430;
+  --header-tx: #FFFFFF;
+
+  /* 世界名バー */
+  --w-bg: #44506100;
+  --w-tx: #1a212b;
+  --w-border-w: 0 0 5px 0;
+  --w-border-s: solid;
+  --w-border-c: #445061;
+
+  /* ボタン */
+  --btn-bg: #1c2430;
+  --btn-tx: #FFFFFF;
+  --btn-border-w: 1px;
+  --btn-border-s: solid;
+  --btn-border-c: #1c2430;
+  --btn-radius: 5px;
+  --btn-shadow: 0 1px 2px rgba(0,0,0,.08);
+
+  /* ボタン（ホバー時） */
+  --btnh-bg: #FFFFFF;
+  --btnh-tx: #1c2430;
+  --btnh-border-w: 1px;
+  --btnh-border-s: solid;
+  --btnh-border-c: #FFFFFF;
+
+  /* タブ */
+  --tab-bg: #10151b;
+  --tab-tx: #ffffff;
+
+  /* 世界設定パネル */
+  --w-panelt-bg: #3b4147;
+  --w-panelt-tx: #23e954;
+
+  --w-paneld-tx: #ffffff;
+
+  --w-panel-bg: #10151b;
+  --w-panel-radius: 4px;
+  --w-panel-shadow: 1px 1px 2px 2px rgba(0, 0, 0, 0.452);
+
+  /* キャラアイコン */
+  --c-icon-bg: #e2e4f0;
+  --c-icon-tx: #1c2430;
+  --c-icon-border-w: 5px 0 0 0;
+  --c-icon-border-s: solid;
+  --c-icon-border-c: #3b4147;
+  --c-icon-radius: 2px;
+  --c-icon-shadow: 0 2px 5px rgba(0, 0, 0, 0.356);
+
+  /* モーダルウィンドウ */
+  --modal-bg: #889bbb;
+  --modal-tx: #10141a;
+  --modal-border-w: 0px;
+  --modal-border-s: solid;
+  --modal-border-c: #1c2430;
+  --modal-radius: 5px;
+
+  --modal-close-bg: #1c2430;
+  --modal-close-tx: #FFFFFF;
+  --modal-close-border-w: 0;
+  --modal-close-border-s: solid;
+  --modal-close-border-c: #1c2430;
+  --modal-close-radius: 5px;
+
+  /* パーソナルデータ */
+  --profile-bg: #0000004b;
+  --profile-tx: #FFFFFF;
+  --profile-border-w: 1px;
+  --profile-border-s: solid;
+  --profile-border-c: #1c2430;
+  --profile-radius: 20px;
+  --profile-shadow: 0 1px 2px rgba(0,0,0,.08);
+
+  /* キャラ項目パネル */
+  --c-panelt-bg: #3b4147;
+  --c-panelt-tx: #23e954;
+  
+  --c-paneld-tx: #FFFFFF;
+
+  --c-panel-bg: #1c2430;
+  --c-panel-radius: 4px;
+  --c-panel-shadow: 0 1px 2px rgba(0,0,0,.08);
+
+  /* ギャラリー */
+  --g-bg: #00000036;
+  --g-border-w: 0px;
+  --g-border-s: solid;
+  --g-border-c: #1c2430;
+  --g-radius: 0px;
+  --g-shadow: 2px 2px 1px 2px rgba(0, 0, 0, 0.445);
+
+  --g-btn-bg: #ffffff49;
+  --g-btn-tx: #1c2430;
+  --g-btn-border-w: 1px;
+  --g-btn-border-s: solid;
+  --g-btn-border-c: #1c2430;
+  --g-btn-radius: 5px;
+  --g-btn-shadow: 0 1px 2px rgba(0,0,0,.08);
+
+  --g-dot: #717780;
+  --g-dot-active: #2c6bca;
+
+}
+
+/* ########################################################################## */
+/* 　基本　 */
+/* ########################################################################## */
+body{
+  background:var(--bg);
+}
+header{
+  background: var(--header-bg);
+  color: var(--header-tx);
+}
+
+/* ########################################################################## */
+/* 　ボタン　 */
+/* ########################################################################## */
+.btn{
+  background: var(--btn-bg);
+  color:var(--btn-tx);
+  border-width: var(--btn-border-w);
+  border-style: var(--btn-border-s);
+  border-color: var(--btn-border-c);
+  border-radius: var(--btn-radius);
+  box-shadow: var(--btn-shadow);
+}
+.btn:hover {
+  background: var(--btnh-bg);
+  color: var(--btnh-tx);
+  border-width: var(--btnh-border-w);
+  border-style: var(--btnh-border-s);
+  border-color: var(--btnh-border-c);
+}
+
+/* ########################################################################## */
+/* 　世界名　 */
+/* ########################################################################## */
+.bar{
+  background: var(--w-bg);
+  color:var(--w-tx);
+  border-width: var(--w-border-w);
+  border-style: var(--w-border-s);
+  border-color: var(--w-border-c);
+}
+
+/* ########################################################################## */
+/* タブ */
+/* ########################################################################## */
+.tabs__list {
+  border-bottom: 2px solid color-mix(in lab, var(--tab-bg) 50%, #000000 50%);
+}
+[role="tab"]{
+  border: 2px solid color-mix(in lab, var(--tab-bg) 50%, #000000 50%);
+  border-bottom: none;
+  color: color-mix(in lab, var(--tab-bg) 80%, #FFFFFF 20%);
+}
+[role="tab"][aria-selected="true"]{
+  background: var(--tab-bg);
+  color:var(--tab-tx);
+  border: 2px solid color-mix(in lab, var(--tab-bg) 50%, #000000 50%);
+}
+
+/* ########################################################################## */
+/* 　世界タブ　 */
+/* ########################################################################## */
+.world-card{
+  background: var(--w-panel-bg);
+  border-top: 40px solid var(--w-panelt-bg);
+  border-radius: var(--w-panel-radius);
+  box-shadow: var(--w-panel-shadow);
+}
+.world-card .box-title{
+  color:var(--w-panelt-tx);
+}
+.box-title::before {
+  color:var(--w-panelt-tx);
+}
+.world-card p{
+  color: var(--w-paneld-tx)
+}
+
+/* ########################################################################## */
+/* 　キャラタブ　 */
+/* ########################################################################## */
+.chara-box{
+  background: var(--c-icon-bg);
+  border-width:var(--c-icon-border-w);
+  border-style:var(--c-icon-border-s);
+  border-color:var(--c-icon-border-c);
+  border-radius: var(--c-icon-radius);
+  box-shadow: var(--c-icon-shadow);
+}
+.chara-name{
+  color: var(--c-icon-tx)
+}
+
+/* ########################################################################## */
+/* 　モーダルウィンドウ　 */
+/* ########################################################################## */
+.modal__dialog{
+  background: var(--modal-bg);
+  color: var(--modal-tx);
+  border :var(--modal-border);
+  border-radius: var(--modal-radius);
+}
+.modal__close{
+  background: var(--modal-close-bg);
+  color:var(--modal-close-tx);
+  border-width: var(--modal-close-boder-w);
+  border-style: var(--modal-close-boder-s);
+  border-color: var(--modal-close-boder-c);
+  border-radius: var(--modal-close-radius);
+}
+
+/* ########################################################################## */
+/* 　プロフィール　 */
+/* ########################################################################## */
+.profile{ color:var(--modal-tx) }
+.profile__name-en{
+  color: color-mix(in lab, var(--modal-tx) 70%, #FFFFFF 30%);
+}
+.profile__label{
+  color: color-mix(in lab, var(--modal-tx) 70%, #FFFFFF 30%);
+}
+.profile__dl{
+  background: var(--profile-bg);
+  border-width: var(--profile-border-w);
+  border-style: var(--profile-border-s);
+  border-color: var(--profile-border-c);
+  border-radius: var(--profile-radius);
+  box-shadow: var(--profile-shadow)
+}
+.profile__dl dt{
+  color: color-mix(in lab, var(--profile-tx) 70%, #FFFFFF 30%);
+}
+.profile__dl dd{
+  color: var(--profile-tx);
+}
+.profile__divider{
+  border:0; border-top:2px solid var(--modal-tx);
+}
+
+/* ########################################################################## */
+/* 　キャラ項目カード　 */
+/* ########################################################################## */
+.section-card{
+  background: var(--c-panel-bg);
+  border-top: 40px solid var(--c-panelt-bg);
+  border-radius: var(--c-panel-radius);
+  box-shadow: var(--w-panel-shadow);
+}
+.section-card .section-card__title{
+  color:var(--w-panelt-tx);
+}
+.section-card__title::before {
+  color:var(--w-panelt-tx);
+}
+.section-card p{
+  color: var(--w-paneld-tx)
+}
+
+/* ########################################################################## */
+/* 　ギャラリー　 */
+/* ########################################################################## */
+#photo{
+  background: var(--g-bg);
+  border-width: var(--g-border-w);
+  border-style: var(--g-border-s);
+  border-color: var(--g-border-c);
+  border-radius: var(--g-radius);
+  box-shadow: var(--g-shadow);
+}
+.arrow-btn{
+  background: var(--g-btn-bg);
+  color: var(--g-btn-tx);
+  border-width: var(--g-btn-border-w);
+  border-style: var(--g-btn-border-s);
+  border-color: var(--g-btn-border-c);
+  border-radius: var(--g-btn-radius);
+  box-shadow: var(--g-btn-shadow);
+}
+.dot{
+  background: var(--g-dot);
+}
+.dot.is-active{
+  background: var(--g-dot-active);
+}
+/* === overrides injected === */
+:root{
+  --w-bg: rgba(96, 67, 67, 0);
+  --w-panel-bg: rgba(36, 91, 158, 1);
+  --w-paneld-tx: #ffffff;
+  --w-panelt-bg: rgba(240, 247, 255, 1);
+}

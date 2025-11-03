@@ -1,0 +1,402 @@
+/* ########################################################################## */
+/* 　基本　 */
+/* ########################################################################## */
+*,*::before,*::after{ box-sizing:border-box }
+html,body{ width:100%; overflow-x:hidden }
+html{ color-scheme: light; }
+body{
+  margin:0;
+  color:#1d1d1d;
+  font: 400 clamp(14px, 0.8vw + 12px, 18px)/1.7 sans-serif;
+}
+img,svg,canvas,video,table{ max-width:100%; height:auto }
+header{
+  text-align:center;
+  padding: .6rem;
+}
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.001s !important; transition-duration:.001s !important }
+}
+
+/* ########################################################################## */
+/* 　ボタン　 */
+/* ########################################################################## */
+.button-box{
+  display: flex;
+  align-items:center;
+  margin: 1rem auto;
+  margin-bottom: 10%;
+}
+.btn{
+  text-align: center;
+  padding:8px 18px;
+  margin: 0 auto;
+  min-width: 40%;
+  text-decoration:none;
+  font-weight:700;
+  letter-spacing:.06em;
+}
+
+/* ########################################################################## */
+/* 　世界名　 */
+/* ########################################################################## */
+.bar{
+  margin: 0 auto;
+  margin-top: .8rem;
+  padding:.8rem;
+  max-width: 70%;
+}
+.worldname{
+  text-align:center;
+  margin:0;
+  font-weight:800;
+  letter-spacing:.02em;
+}
+
+/* ########################################################################## */
+/* タブ */
+/* ########################################################################## */
+.tabs {
+  margin: 16px auto; 
+  width:min(1100px, 94vw);
+}
+.tabs__list {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+[role="tab"]{
+  appearance:none;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  padding: .5rem .9rem;
+  border-bottom: none;
+  border-radius:10px 10px 0 0;
+  font-weight:800;
+  font-size: 1em;
+  letter-spacing:.02em;
+}
+[role="tab"][aria-selected="true"]{
+  border-bottom: none;
+}
+[role="tabpanel"]{
+  background: transparent; padding: clamp(12px, 2vw, 24px);
+  max-width: 900px; margin: 0 auto;
+}
+@media (max-width: 600px){
+  [role="tabpanel"]{ max-width: 100%; border-radius:0; padding-inline: 14px }
+}
+
+/* ########################################################################## */
+/* 　世界タブ　 */
+/* ########################################################################## */
+.world-card {
+  margin: .8rem;
+  padding: .5rem 1rem;
+  position: relative;
+}
+.box-title {
+  margin-top: 10px;
+}
+.box-title::before {
+  content: "$ ";
+}
+.world-card::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: 16px;
+  width: 10px;
+  height: 10px;
+  background-color: #ff5f56; /* 赤 */
+  border-radius: 50%;
+  box-shadow:
+    14px 0 0 #ffbd2e,   /* 黄 */
+    28px 0 0 #27c93f;   /* 緑 */
+}
+.box-title .wLine {
+  font-weight: bold;
+}
+.box-desc p {
+  margin-top: 0;
+  line-height: 1.6;
+}
+
+/* ########################################################################## */
+/* 　キャラタブ　 */
+/* ########################################################################## */
+:root{ --boxwidth: 130px; }
+#char-grid{
+  display: grid;
+  gap: 12px 10px;
+  margin: 0 auto;
+  justify-items: center;
+  align-items: center;
+  grid-template-columns: repeat(auto-fill, minmax(var(--boxwidth), 1fr));
+  max-width: calc(var(--boxwidth) * 5 + 12px * 4);
+}
+.chara-box{
+  position: relative;
+  width: var(--boxwidth);
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor:pointer
+}
+.chara-box img{
+  width:100%; height:100%;
+  object-fit:cover;
+  display:block
+}
+.chara-name{
+  margin:6px;
+  font-size:.9rem;
+  line-height:1.2;
+  text-align:center;
+  word-break: break-word;
+}
+.chara-box:hover{
+  transform: translateY(-.5px);
+}
+
+/* ########################################################################## */
+/* 　モーダルウィンドウ　 */
+/* ########################################################################## */
+.modal[hidden]{ display:none }
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:999;
+  padding:12px;
+  place-items:start center;
+  overscroll-behavior:none
+}
+.modal__overlay{
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,.45);
+  backdrop-filter: blur(2px)
+}
+.modal__dialog{
+  position: relative;
+  width:min(960px,96vw);
+  max-height:min(90svh, 800px);
+  margin: 5%;
+  padding: 16px;
+  overflow: hidden;
+}
+.modal__content{
+  overflow-y: auto;
+  max-height: calc(90svh - 32px);
+  padding: 8px 4px;
+  padding-bottom: 2rem;
+}
+@keyframes pop{ from{ transform:translateY(6px); opacity:0 } to{ transform:none; opacity:1 } }
+.modal__close{
+  position: absolute;
+  top:10px; right:10px; width:34px; height:34px;
+  cursor:pointer;
+  font-size:18px;
+  line-height:34px;
+  z-index: 10;
+}
+
+/* ########################################################################## */
+/* 　プロフィール　 */
+/* ########################################################################## */
+.profile__header{
+  display:grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  align-items:start
+}
+.profile__portrait{
+  margin: 5px;
+}
+.profile__portrait img{
+  display:block;
+  width:100%; height:auto;
+  margin-top: 10%
+}
+.profile__name-ja{
+  margin:0 0 2px;
+  font-size: 2rem;
+  font-weight:800;
+  letter-spacing:.02em
+}
+.profile__name-en{
+  font-size:1.2rem;
+  margin-bottom: 12px;
+  font-weight:700
+}
+.profile__label{
+  margin:0 0 6px;
+  font-weight:800;
+  letter-spacing:.04em
+}
+.profile__dl{
+  display:grid;
+  gap:8px;
+  margin: 0 auto;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+.profile__dl>div{
+  display:grid;
+  grid-template-columns: 4em 1fr;
+  column-gap: 12px;
+  align-items:baseline
+}
+.profile__dl dt{
+  font-weight:700;
+  white-space:nowrap
+}
+.profile__dl dd{
+  margin:0;
+  min-width:0;
+  word-break: break-word;
+}
+.profile__divider{
+  margin: 20px 0
+}
+
+/* ########################################################################## */
+/* 　キャラ項目カード　 */
+/* ########################################################################## */
+.section-card{ margin-top: 15px }
+.section-card::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: 16px;
+  width: 10px;
+  height: 10px;
+  background-color: #ff5f56; /* 赤 */
+  border-radius: 50%;
+  box-shadow:
+    14px 0 0 #ffbd2e,   /* 黄 */
+    28px 0 0 #27c93f;   /* 緑 */
+}
+.section-card__title{
+  margin:0;
+  padding:.45em .8em;
+  display:inline-block;
+  font-weight:800;
+  letter-spacing:.04em;
+}
+.section-card__body{
+  padding: .4rem;
+  padding-top: 0;
+  line-height:1.9
+}
+.section-card {
+  margin: .8rem;
+  padding: .5rem 1rem;
+  position: relative;
+}
+.section-card__title {
+  margin-top: 10px;
+}
+.section-card__title::before {
+  content: "$ ";
+}
+.section-card__title .cLine {
+  font-weight: bold;
+}
+.section-card__body p {
+  margin-top: 0;
+  line-height: 1.6;
+}
+@media (max-width: 720px){
+  .profile__header{ grid-template-columns: 1fr }
+  .profile__portrait{ justify-self:center }
+  .profile__portrait img{ width:220px }
+}
+
+/* ########################################################################## */
+/* 　ギャラリー　 */
+/* ########################################################################## */
+.gallery{ width:100%; display:grid; gap:14px; }
+.stage{
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden; 
+  margin: 20px 0 0 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+#photo{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  margin: 0;
+}
+.arrow-btn{
+  position:absolute;
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  cursor:pointer;
+  user-select:none;
+  margin-top: 1%;
+}
+.arrow-btn:active{ transform: scale(.98) translateY(0); }
+.arrow-btn svg{ width:22px; height:22px; }
+
+.prev{ left:12px; }
+.next{ right:12px; }
+
+.meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  padding-inline:6px;
+}
+
+.dots{
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  align-items:center;
+  padding:4px 0 10px;
+}
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:999px;
+  opacity:.55;
+  transition:opacity .2s ease, transform .2s ease, background .2s ease;
+}
+.dot.is-active{
+  opacity:1;
+  transform:scale(1.25);
+}
+
+/* スワイプのヒットエリア拡大（モバイルで押しやすく） */
+@media (max-width: 640px){
+  .stage{
+    aspect-ratio: 3 / 2;
+    min-height: 40vh;
+  }
+  .modal-panel{ width: 100vw; }
+  .stage{
+    aspect-ratio: auto;
+    height: min(30dvh, 30svh);
+  }
+  .arrow-btn{
+    width: 30px; height: 30px;
+    top: 50%; transform: translateY(-50%);
+  }
+  .arrow-btn.prev{ left: 6px; }
+  .arrow-btn.next{ right: 6px; }
+}
